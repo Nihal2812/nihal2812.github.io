@@ -1,0 +1,392 @@
+import React, { useState } from 'react';
+import { Mail, Phone, Linkedin, MapPin, Award, Briefcase, GraduationCap, Code, MessageSquare, Users, TrendingUp, Plane, Dumbbell, ChevronDown, Menu, X } from 'lucide-react';
+
+export default function Portfolio() {
+  const [activeSection, setActiveSection] = useState('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const scrollToSection = (id) => {
+    setActiveSection(id);
+    setMobileMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-slate-900/95 backdrop-blur-sm z-50 border-b border-slate-700">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="text-xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+              Nihal Parekh
+            </div>
+            
+            {/* Desktop Menu */}
+            <div className="hidden md:flex space-x-8">
+              {['Home', 'About', 'Experience', 'Education', 'Skills', 'Contact'].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item.toLowerCase())}
+                  className={`hover:text-cyan-400 transition-colors ${
+                    activeSection === item.toLowerCase() ? 'text-cyan-400' : ''
+                  }`}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+
+            {/* Mobile Menu Button */}
+            <button
+              className="md:hidden"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X /> : <Menu />}
+            </button>
+          </div>
+
+          {/* Mobile Menu */}
+          {mobileMenuOpen && (
+            <div className="md:hidden py-4 space-y-2">
+              {['Home', 'About', 'Experience', 'Education', 'Skills', 'Contact'].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item.toLowerCase())}
+                  className="block w-full text-left px-4 py-2 hover:bg-slate-800 rounded"
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto text-center">
+          <div className="mb-8">
+            <div className="w-32 h-32 mx-auto bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-4xl font-bold">
+              NP
+            </div>
+          </div>
+          <h1 className="text-5xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
+            Nihal Parekh
+          </h1>
+          <p className="text-2xl md:text-3xl text-slate-300 mb-6">
+            Chartered Accountant Professional
+          </p>
+          <p className="text-lg text-slate-400 max-w-2xl mx-auto mb-8">
+            Article Assistant at Piyush J Shah & Co. | CA Intermediate Qualified | 
+            Specializing in Auditing, Tax Compliance & Financial Reporting
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <a href="mailto:nihalparekh91@gmail.com" className="flex items-center gap-2 bg-cyan-600 hover:bg-cyan-700 px-6 py-3 rounded-lg transition-colors">
+              <Mail size={20} />
+              Get In Touch
+            </a>
+            <a href="https://www.linkedin.com/in/nihal-parekh91" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-slate-700 hover:bg-slate-600 px-6 py-3 rounded-lg transition-colors">
+              <Linkedin size={20} />
+              LinkedIn Profile
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-800/50">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl font-bold mb-12 text-center bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+            About Me
+          </h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-slate-900/50 p-8 rounded-xl border border-slate-700">
+              <h3 className="text-2xl font-semibold mb-4 text-cyan-400">Career Objective</h3>
+              <p className="text-slate-300 leading-relaxed">
+                To associate with an organization where my knowledge and practical expertise can be effectively 
+                utilized to contribute meaningfully to organizational growth and value creation.
+              </p>
+            </div>
+            <div className="bg-slate-900/50 p-8 rounded-xl border border-slate-700">
+              <h3 className="text-2xl font-semibold mb-4 text-cyan-400">Professional Snapshot</h3>
+              <div className="space-y-3 text-slate-300">
+                <div className="flex items-start gap-3">
+                  <MapPin className="text-cyan-400 mt-1 flex-shrink-0" size={20} />
+                  <span>Based in Ahmedabad, Gujarat</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Award className="text-cyan-400 mt-1 flex-shrink-0" size={20} />
+                  <span>CA Intermediate Qualified (61%) with exemptions in Group II</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Briefcase className="text-cyan-400 mt-1 flex-shrink-0" size={20} />
+                  <span>Experience across Audit, Tax, and Financial Reporting</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <TrendingUp className="text-cyan-400 mt-1 flex-shrink-0" size={20} />
+                  <span>Worked with clients ranging from ₹100 Cr to ₹2,200 Cr revenue</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl font-bold mb-12 text-center bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+            Professional Experience
+          </h2>
+          
+          <div className="bg-slate-900/50 p-8 rounded-xl border border-slate-700 mb-8">
+            <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-6">
+              <div>
+                <h3 className="text-2xl font-semibold text-cyan-400 mb-2">Article Assistant</h3>
+                <p className="text-xl text-slate-300">Piyush J Shah & Co., Ahmedabad</p>
+              </div>
+              <span className="text-slate-400 mt-2 md:mt-0">March 2025 - Present</span>
+            </div>
+            <p className="text-slate-400 mb-6 italic">
+              Leading CA Firm with 9 Partners, serving 600+ clients and employing 80+ professionals across core finance functions
+            </p>
+
+            <div className="space-y-8">
+              {/* Auditing & Assurance */}
+              <div>
+                <h4 className="text-lg font-semibold text-cyan-400 mb-4 flex items-center gap-2">
+                  <Briefcase size={20} />
+                  Auditing & Assurance
+                </h4>
+                <ul className="space-y-3 text-slate-300">
+                  <li className="flex gap-3">
+                    <span className="text-cyan-400 mt-1">•</span>
+                    <span>Managed statutory and internal audit engagements for public and private companies, LLPs, and partnership firms, covering entities with revenues from ₹100 Cr to ₹2,200 Cr</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="text-cyan-400 mt-1">•</span>
+                    <span>Gained exposure across Packaging, Pharma, Mining Machinery, and Trading industries, enabling strong understanding of diverse business models and regulatory requirements</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="text-cyan-400 mt-1">•</span>
+                    <span>Conducted stock audit for a public company with inventory valued at approximately ₹100 Cr across multiple branches, highlighting discrepancies from inaccurate weight measurement practices</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="text-cyan-400 mt-1">•</span>
+                    <span>Detected incorrect GST rate mapping for HSN/SAC codes causing misreporting in GSTR-1, implemented corrective measures ensuring compliance with GST notifications</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Tax Compliance */}
+              <div>
+                <h4 className="text-lg font-semibold text-cyan-400 mb-4 flex items-center gap-2">
+                  <TrendingUp size={20} />
+                  Statutory Compliance & Tax Filings
+                </h4>
+                <ul className="space-y-3 text-slate-300">
+                  <li className="flex gap-3">
+                    <span className="text-cyan-400 mt-1">•</span>
+                    <span>Conducted tax audits ensuring compliance with statutory requirements, proficient in preparing Tax Audit Reports (Forms 3CA, 3CB, and 3CD)</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="text-cyan-400 mt-1">•</span>
+                    <span>Prepared, reviewed, and filed GST returns (GSTR-1, GSTR-3B, GSTR-9), TDS returns (24Q, 26Q), and Income Tax Returns ensuring accuracy and compliance</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="text-cyan-400 mt-1">•</span>
+                    <span>Performed regular ITC reconciliations comparing purchase registers with GSTR-2A/2B and accounting records, identifying mismatches and ensuring optimal credit utilization</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Financial Reporting */}
+              <div>
+                <h4 className="text-lg font-semibold text-cyan-400 mb-4 flex items-center gap-2">
+                  <Award size={20} />
+                  Financial Reporting & Operations
+                </h4>
+                <ul className="space-y-3 text-slate-300">
+                  <li className="flex gap-3">
+                    <span className="text-cyan-400 mt-1">•</span>
+                    <span>Oversaw complete accounting operations using Tally Prime, including journal entries, ledger maintenance, bank reconciliations, and expense tracking</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="text-cyan-400 mt-1">•</span>
+                    <span>Prepared, reviewed, and finalized financial statements for 15+ clients across various sectors, ensuring full compliance with Ind AS, tax laws, and statutory requirements</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="text-cyan-400 mt-1">•</span>
+                    <span>Independently prepared UFCE and Advance Authorization Certificates for various clients after analyzing financial statements and supporting documentation</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Education Section */}
+      <section id="education" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-800/50">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl font-bold mb-12 text-center bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+            Education & Qualifications
+          </h2>
+          
+          <div className="space-y-4">
+            {[
+              { exam: 'CA Intermediate', year: 'Jan 2025', institution: 'ICAI', score: '61%', remark: 'Exemption in 2 papers (Group II)' },
+              { exam: 'CA Foundation', year: 'Dec 2023', institution: 'ICAI', score: '65%', remark: '50+ score in all subjects' },
+              { exam: 'B.Com (Pursuing)', year: 'Jun 2025', institution: 'Gujarat University', score: '6.55 SGPA', remark: 'Semester 4' },
+              { exam: 'Class XII (GSEB)', year: 'Mar 2023', institution: 'Terf School', score: '86%', remark: 'School topper' },
+              { exam: 'Class X (GSEB)', year: 'Mar 2021', institution: 'Terf School', score: '87%', remark: 'School topper' }
+            ].map((edu, idx) => (
+              <div key={idx} className="bg-slate-900/50 p-6 rounded-xl border border-slate-700 hover:border-cyan-500 transition-colors">
+                <div className="flex flex-col md:flex-row md:justify-between md:items-center">
+                  <div className="flex-1">
+                    <h3 className="text-xl font-semibold text-cyan-400 mb-1">{edu.exam}</h3>
+                    <p className="text-slate-300">{edu.institution}</p>
+                    {edu.remark && <p className="text-slate-400 text-sm mt-1 italic">{edu.remark}</p>}
+                  </div>
+                  <div className="mt-4 md:mt-0 text-right">
+                    <p className="text-2xl font-bold text-cyan-400">{edu.score}</p>
+                    <p className="text-slate-400 text-sm">{edu.year}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Skills Section */}
+      <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl font-bold mb-12 text-center bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+            Skills & Interests
+          </h2>
+          
+          <div className="grid md:grid-cols-2 gap-8 mb-12">
+            {/* Technical Skills */}
+            <div className="bg-slate-900/50 p-8 rounded-xl border border-slate-700">
+              <h3 className="text-2xl font-semibold mb-6 text-cyan-400 flex items-center gap-2">
+                <Code size={24} />
+                Technical Skills
+              </h3>
+              <div className="space-y-4">
+                {[
+                  { skill: 'MS Excel', level: 90 },
+                  { skill: 'Tally Prime', level: 95 },
+                  { skill: 'Power BI', level: 80 },
+                  { skill: 'MS PowerPoint', level: 85 },
+                  { skill: 'SAP ERP', level: 60 }
+                ].map((item) => (
+                  <div key={item.skill}>
+                    <div className="flex justify-between mb-2">
+                      <span className="text-slate-300">{item.skill}</span>
+                      <span className="text-cyan-400">{item.level}%</span>
+                    </div>
+                    <div className="w-full bg-slate-700 rounded-full h-2">
+                      <div 
+                        className="bg-gradient-to-r from-blue-500 to-cyan-500 h-2 rounded-full transition-all duration-1000"
+                        style={{ width: `${item.level}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Soft Skills */}
+            <div className="bg-slate-900/50 p-8 rounded-xl border border-slate-700">
+              <h3 className="text-2xl font-semibold mb-6 text-cyan-400 flex items-center gap-2">
+                <Users size={24} />
+                Soft Skills
+              </h3>
+              <div className="space-y-4">
+                {[
+                  { icon: <MessageSquare size={20} />, skill: 'Communication & Interpersonal Skills', desc: 'Excellent verbal and written communication' },
+                  { icon: <Users size={20} />, skill: 'Leadership & Team Management', desc: 'Strong ability to lead and collaborate' },
+                  { icon: <TrendingUp size={20} />, skill: 'Critical Thinking', desc: 'Analytical problem-solving approach' },
+                  { icon: <Award size={20} />, skill: 'Adaptability', desc: 'Effectively adapt to dynamic environments' }
+                ].map((item, idx) => (
+                  <div key={idx} className="flex gap-4">
+                    <div className="text-cyan-400 mt-1">{item.icon}</div>
+                    <div>
+                      <h4 className="font-semibold text-slate-200">{item.skill}</h4>
+                      <p className="text-slate-400 text-sm">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Interests */}
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-slate-900/50 p-8 rounded-xl border border-slate-700 hover:border-cyan-500 transition-colors">
+              <div className="flex items-center gap-3 mb-4">
+                <Plane className="text-cyan-400" size={28} />
+                <h3 className="text-2xl font-semibold text-cyan-400">Travelling</h3>
+              </div>
+              <p className="text-slate-300">
+                Enjoy exploring new places and meeting people from diverse backgrounds, enhancing adaptability, 
+                communication, and cultural awareness.
+              </p>
+            </div>
+            <div className="bg-slate-900/50 p-8 rounded-xl border border-slate-700 hover:border-cyan-500 transition-colors">
+              <div className="flex items-center gap-3 mb-4">
+                <Dumbbell className="text-cyan-400" size={28} />
+                <h3 className="text-2xl font-semibold text-cyan-400">Exercising</h3>
+              </div>
+              <p className="text-slate-300">
+                Regularly engage in fitness activities, demonstrating discipline, consistency, and a strong 
+                focus on personal well-being and performance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-800/50">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl font-bold mb-8 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+            Get In Touch
+          </h2>
+          <p className="text-xl text-slate-300 mb-12">
+            I'm always open to discussing new opportunities, collaborations, or just connecting with fellow professionals.
+          </p>
+          
+          <div className="grid md:grid-cols-3 gap-6">
+            <a href="mailto:nihalparekh91@gmail.com" className="bg-slate-900/50 p-6 rounded-xl border border-slate-700 hover:border-cyan-500 transition-colors group">
+              <Mail className="mx-auto mb-4 text-cyan-400 group-hover:scale-110 transition-transform" size={32} />
+              <h3 className="font-semibold text-slate-200 mb-2">Email</h3>
+              <p className="text-slate-400 text-sm">nihalparekh91@gmail.com</p>
+            </a>
+            
+            <a href="tel:+919875272507" className="bg-slate-900/50 p-6 rounded-xl border border-slate-700 hover:border-cyan-500 transition-colors group">
+              <Phone className="mx-auto mb-4 text-cyan-400 group-hover:scale-110 transition-transform" size={32} />
+              <h3 className="font-semibold text-slate-200 mb-2">Phone</h3>
+              <p className="text-slate-400 text-sm">+91 9875272507</p>
+            </a>
+            
+            <a href="https://www.linkedin.com/in/nihal-parekh91" target="_blank" rel="noopener noreferrer" className="bg-slate-900/50 p-6 rounded-xl border border-slate-700 hover:border-cyan-500 transition-colors group">
+              <Linkedin className="mx-auto mb-4 text-cyan-400 group-hover:scale-110 transition-transform" size={32} />
+              <h3 className="font-semibold text-slate-200 mb-2">LinkedIn</h3>
+              <p className="text-slate-400 text-sm">Connect with me</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 px-4 border-t border-slate-700">
+        <div className="max-w-6xl mx-auto text-center text-slate-400">
+          <p>© 2026 Nihal Parekh. All rights reserved.</p>
+          <p className="text-sm mt-2">CA Professional | Ahmedabad, Gujarat</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
